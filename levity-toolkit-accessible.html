@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Levity Tool Kit</title>
+  <style>
+    :root {
+      --navy: #102a5e;
+      --purple: #5a2ca0;
+      --teal: #007c7a;
+      --green: #0b6b43;
+      --gold: #f7c948;
+      --light-purple: #f3effc;
+      --light-teal: #eaf7f6;
+      --light-gold: #fff6d8;
+      --light-gray: #f7f7f9;
+      --text: #1d1d1f;
+      --white: #ffffff;
+      --border: #d7d7df;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--light-gray);
+    }
+
+    a {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    a:focus,
+    button:focus {
+      outline: 4px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: var(--navy);
+      color: var(--white);
+      padding: 0.75rem 1rem;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 6px solid var(--purple);
+      padding: 3rem 1.25rem 2rem;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: var(--purple);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0 0 0.5rem;
+    }
+
+    h1 {
+      color: var(--navy);
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      line-height: 1;
+      margin: 0;
+    }
+
+    .subtitle {
+      color: var(--purple);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 0.75rem 0 1.25rem;
+    }
+
+    .intro {
+      max-width: 780px;
+      font-size: 1.15rem;
+    }
+
+    nav {
+      background: var(--navy);
+      color: var(--white);
+      padding: 1rem 1.25rem;
+    }
+
+    nav h2 {
+      color: var(--white);
+      font-size: 1.2rem;
+      margin: 0 0 0.5rem;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav a {
+      display: inline-block;
+      color: var(--white);
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px;
+      padding: 0.45rem 0.8rem;
+      text-decoration: none;
+    }
+
+    main {
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    section {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      margin: 0 0 1.25rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    h2 {
+      color: var(--navy);
+      font-size: 2rem;
+      line-height: 1.2;
+      margin: 0 0 1rem;
+    }
+
+    h3 {
+      color: var(--purple);
+      font-size: 1.35rem;
+      margin: 1.25rem 0 0.5rem;
+    }
+
+    .number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      margin-right: 0.45rem;
+      border-radius: 0.5rem;
+      background: var(--purple);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .callout {
+      border-left: 8px solid var(--teal);
+      background: var(--light-teal);
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 10px;
+    }
+
+    .warm-callout {
+      border-left-color: var(--gold);
+      background: var(--light-gold);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--light-gray);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    ul, ol {
+      padding-left: 1.3rem;
+    }
+
+    li + li {
+      margin-top: 0.35rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 1rem;
+    }
+
+    caption {
+      text-align: left;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: var(--light-purple);
+      color: var(--navy);
+    }
+
+    .impact-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      list-style: none;
+      padding: 0;
+    }
+
+    .impact-list li {
+      background: var(--light-teal);
+      border: 1px solid #b6dddd;
+      border-radius: 12px;
+      padding: 0.9rem;
+      font-weight: 700;
+    }
+
+    footer {
+      background: var(--navy);
+      color: var(--white);
+      padding: 2rem 1.25rem;
+    }
+
+    footer a {
+      color: var(--white);
+    }
+
+    @media print {
+      body {
+        background: white;
+        font-size: 12pt;
+      }
+
+      nav,
+      .skip-link {
+        display: none;
+      }
+
+      section {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      a::after {
+        content: " (" attr(href) ")";
+        font-weight: normal;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">Workplace connection resource</p>
+      <h1>The Levity Tool Kit</h1>
+      <p class="subtitle">Small ways to make work feel more human</p>
+      <p class="intro">The Levity Tool Kit is a collection of simple, practical ideas that help teams bring more connection, warmth, and a little humor into everyday work. Levity does not require a personality transplant. Most of the time, it starts with noticing opportunities to make an interaction just a little lighter, warmer, or more human.</p>
+    </div>
+  </header>
+
+  <nav aria-label="Page sections">
+    <div class="wrap">
+      <h2>On this page</h2>
+      <ul>
+        <li><a href="#five-percent">5% Lighter Rule</a></li>
+        <li><a href="#starters">Low-Risk Starters</a></li>
+        <li><a href="#shared-reality">Shared Reality</a></li>
+        <li><a href="#filter">Laugh With, Not At</a></li>
+        <li><a href="#culture">Culture Builders</a></li>
+        <li><a href="#human">Permission to Be Human</a></li>
+        <li><a href="#introverts">Humor for Introverts</a></li>
+        <li><a href="#try-today">Try Today</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap">
+    <section aria-labelledby="overview-heading">
+      <h2 id="overview-heading">What the toolkit helps you do</h2>
+      <p>Levity is not about becoming a comedian. It is about using small, thoughtful moments to lower tension, build trust, and create a workplace where people feel seen.</p>
+      <ul class="impact-list" aria-label="Benefits of levity">
+        <li>Build connection</li>
+        <li>Increase trust</li>
+        <li>Reduce stress</li>
+        <li>Boost morale</li>
+      </ul>
+    </section>
+
+    <section id="five-percent" aria-labelledby="five-percent-heading">
+      <h2 id="five-percent-heading"><span class="number">1</span>The Five Percent Lighter Rule</h2>
+      <div class="callout warm-callout">
+        <p><strong>Ask yourself:</strong> How can I make this interaction five percent lighter, warmer, or more human?</p>
+      </div>
+      <p>You do not need to transform the workplace overnight. Small changes can make everyday interactions feel more welcoming.</p>
+      <h3>That might mean:</h3>
+      <ul>
+        <li>Offer a genuine smile or warm greeting.</li>
+        <li>Acknowledge an awkward moment.</li>
+        <li>Celebrate a small win.</li>
+        <li>Make a relatable comment.</li>
+        <li>Laugh about a shared reality.</li>
+      </ul>
+    </section>
+
+    <section id="starters" aria-labelledby="starters-heading">
+      <h2 id="starters-heading"><span class="number">2</span>Low-Risk Levity Starters</h2>
+      <p>Add a little humor to daily work tasks you already do. Keep it simple, inclusive, and low pressure.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Meeting openers</h3>
+          <ul>
+            <li>Welcome everyone.</li>
+            <li>Congratulations on finding the correct Zoom link.</li>
+            <li>We will begin once the technology finishes its daily character-building exercise.</li>
+            <li>Before we start: coffee status check.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Human check-in questions</h3>
+          <ul>
+            <li>What is your current stress level in one weather pattern?</li>
+            <li>What is something unnecessary you are oddly passionate about?</li>
+            <li>What is one tiny win from this week?</li>
+            <li>If you had twenty-five hours in a day, how would you spend the extra hour?</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Email upgrades</h3>
+          <p><strong>Instead of:</strong> Per my last email...</p>
+          <p><strong>Try:</strong> Resurfacing this before it disappears into the email abyss.</p>
+          <p><strong>Instead of:</strong> The document is attached.</p>
+          <p><strong>Try:</strong> Attached is the document we will all pretend to read before the meeting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="shared-reality" aria-labelledby="shared-reality-heading">
+      <h2 id="shared-reality-heading"><span class="number">3</span>The Shared Reality Technique</h2>
+      <p>Sometimes levity is simply naming what everyone is already thinking, without blaming or embarrassing anyone.</p>
+      <h3>Examples</h3>
+      <ul>
+        <li>Everyone seems a bit tired today.</li>
+        <li>We have all reached that point in the semester where passwords feel personal.</li>
+        <li>This week has been a lot.</li>
+        <li>I see we are all making the same face at this spreadsheet.</li>
+        <li>Nothing says higher education like solving a problem with three committees.</li>
+        <li>I would like to take credit for attending this meeting before my coffee kicked in.</li>
+      </ul>
+      <h3>Why it works</h3>
+      <ul>
+        <li>Lowers tension.</li>
+        <li>Creates belonging.</li>
+        <li>Signals awareness.</li>
+        <li>Makes people feel seen.</li>
+      </ul>
+    </section>
+
+    <section id="filter" aria-labelledby="filter-heading">
+      <h2 id="filter-heading"><span class="number">4</span>The “Laugh With, Not At” Filter</h2>
+      <p>Do not add humor at someone else’s expense. Before using humor, pause and check whether it is safe for the room.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Before using humor, ask:</h3>
+          <ul>
+            <li>Is it inclusive?</li>
+            <li>Is it kind?</li>
+            <li>Is it self-aware?</li>
+            <li>Is it situational?</li>
+            <li>Is it safe for the room?</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Avoid humor that:</h3>
+          <ul>
+            <li>Punches down.</li>
+            <li>Embarrasses individuals.</li>
+            <li>Relies on stereotypes.</li>
+            <li>Creates insiders versus outsiders.</li>
+            <li>Masks hostility with “just joking.”</li>
+          </ul>
+        </div>
+      </div>
+
+      <table>
+        <caption>Using self-deprecating humor sparingly</caption>
+        <thead>
+          <tr>
+            <th scope="col">Good</th>
+            <th scope="col">Not good</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Self-deprecating humor in moderation.</td>
+            <td>Constant self-criticism.</td>
+          </tr>
+          <tr>
+            <td>Openness and humility.</td>
+            <td>Undermining your competence.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <p><strong>Rule of thumb:</strong> If only one person is laughing, reassess.</p>
+      </div>
+    </section>
+
+    <section id="culture" aria-labelledby="culture-heading">
+      <h2 id="culture-heading"><span class="number">5</span>Team Culture Builders</h2>
+      <p>These are small practices leaders and teams can add to make meetings and workdays feel lighter and more enjoyable.</p>
+      <ul>
+        <li>Best Fail of the Week.</li>
+        <li>Meeting soundtrack while people join.</li>
+        <li>Weird holiday celebrations.</li>
+        <li>Team meme thread.</li>
+        <li>One Good Thing at the end of meetings.</li>
+      </ul>
+      <div class="callout warm-callout">
+        <p><strong>Remember:</strong> Inside jokes can be culture glue when they include people instead of excluding them.</p>
+      </div>
+    </section>
+
+    <section id="human" aria-labelledby="human-heading">
+      <h2 id="human-heading"><span class="number">6</span>Permission to Be Human</h2>
+      <p>Sometimes levity is simply acknowledging reality in a way that makes people feel less alone.</p>
+
+      <table>
+        <caption>Instead of avoiding the moment, try acknowledging it</caption>
+        <thead>
+          <tr>
+            <th scope="col">Instead of</th>
+            <th scope="col">Try acknowledging</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>This meeting could have been an email.</td>
+            <td>But then how would we build character?</td>
+          </tr>
+          <tr>
+            <td>I opened this tab with confidence and no plan.</td>
+            <td>That is a strategy sometimes.</td>
+          </tr>
+          <tr>
+            <td>I see we are all making the same face at this.</td>
+            <td>Shared struggle builds connection.</td>
+          </tr>
+          <tr>
+            <td>Nothing says higher education...</td>
+            <td>...like solving a problem with three committees.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>The impact</h3>
+      <ul class="impact-list">
+        <li>Reduces stress</li>
+        <li>Increases trust</li>
+        <li>Builds connection</li>
+        <li>Boosts morale</li>
+      </ul>
+    </section>
+
+    <section id="introverts" aria-labelledby="introverts-heading">
+      <h2 id="introverts-heading"><span class="number">7</span>Humor for Introverts</h2>
+      <p>Often, the funniest people in organizations are the observant ones. Levity does not require a loud personality.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>You do not need:</h3>
+          <ul>
+            <li>Perfect timing.</li>
+            <li>A loud personality.</li>
+            <li>Stand-up comedy energy.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Quiet humor works</h3>
+          <ul>
+            <li>Dry observations.</li>
+            <li>Thoughtful comments.</li>
+            <li>Funny chat responses.</li>
+            <li>Playful slide titles.</li>
+            <li>Relatable storytelling.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="try-today" aria-labelledby="try-today-heading">
+      <h2 id="try-today-heading"><span class="number">8</span>Tiny Things You Can Try Today</h2>
+      <p>Choose one small action and try it in a meeting, email, or team interaction.</p>
+      <ol>
+        <li>Start a meeting with a human question.</li>
+        <li>Replace one robotic email phrase.</li>
+        <li>Celebrate a small mistake openly.</li>
+        <li>Add one playful slide.</li>
+        <li>Use a GIF intentionally.</li>
+        <li>Acknowledge shared stress positively.</li>
+        <li>Use fun working titles for projects.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="closing-heading">
+      <h2 id="closing-heading">Final reminder</h2>
+      <p>Levity does not require a personality transplant. You do not need to transform the workplace overnight. Just ask: How can I make this interaction five percent lighter, warmer, or more human?</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>The Levity Tool Kit</strong></p>
+      <p>Accessible HTML version for screen readers, keyboard navigation, mobile viewing, printing, and plain-language access.</p>
+    </div>
+  </footer>
+</body>
+</html>
